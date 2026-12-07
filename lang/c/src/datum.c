@@ -81,7 +81,17 @@ avro_datum_t avro_string(const char *str)
 avro_datum_t avro_givestring(const char *str,
 			     avro_free_func_t free)
 {
-	int64_t  sz = strlen(str)+1;
+	if (!str) {
+		avro_set_error("Cannot create string from NULL pointer");
+		return NULL;
+	}
+	const size_t max_len = INT32_MAX;
+	size_t len = strnlen(str, max_len);
+	if (len == max_len) {
+		avro_set_error("String is not null-terminated or exceeds maximum length");
+		return NULL;
+	}
+	int64_t sz = (int64_t)(len + 1);
 	return avro_string_private((char *)str, sz, free);
 }
 
