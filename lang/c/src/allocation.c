@@ -95,8 +95,12 @@ char *avro_strndup(const char *str, size_t size)
 	}
 
 	char *new_str = avro_str_alloc(size + 1);
-	memcpy(new_str, str, size);
-	new_str[size] = '\0';
+	if (new_str == NULL) {
+		return NULL;
+	}
+	size_t actual_size = strnlen(str, size);
+	memcpy(new_str, str, actual_size);
+	new_str[actual_size] = '\0';
 
 	return new_str;
 }
