@@ -80,7 +80,12 @@ char *avro_strdup(const char *str)
 		return NULL;
 	}
 
-	size_t  str_size = strlen(str)+1;
+	size_t str_len = strnlen(str, AVRO_MAX_STRING_LENGTH);
+	if (str_len == AVRO_MAX_STRING_LENGTH) {
+		// String is not null-terminated within reasonable bounds
+		return NULL;
+	}
+	size_t str_size = str_len + 1;
 	char *new_str = avro_str_alloc(str_size);
 	memcpy(new_str, str, str_size);
 
