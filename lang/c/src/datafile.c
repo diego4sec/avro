@@ -90,7 +90,7 @@ static int write_header(avro_file_writer_t w)
 
 	check(rval, enc->write_long(w->writer, 2));
 	check(rval, enc->write_string(w->writer, "avro.codec"));
-	check(rval, enc->write_bytes(w->writer, w->codec->name, strlen(w->codec->name)));
+	check(rval, enc->write_bytes(w->writer, w->codec->name, strnlen(w->codec->name, 256)));
 	check(rval, enc->write_string(w->writer, "avro.schema"));
 	schema_writer =
 	    avro_writer_memory(&w->schema_buf[0], sizeof(w->schema_buf));
