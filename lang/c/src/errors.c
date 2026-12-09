@@ -110,10 +110,12 @@ avro_get_error_data(void)
 void
 avro_set_error(const char *fmt, ...)
 {
+	char temp_buffer[AVRO_ERROR_SIZE];
 	va_list  args;
 	va_start(args, fmt);
-	vsnprintf(avro_get_error_data()->AVRO_CURRENT_ERROR, AVRO_ERROR_SIZE, fmt, args);
+	vsnprintf(temp_buffer, AVRO_ERROR_SIZE, fmt, args);
 	va_end(args);
+	snprintf(avro_get_error_data()->AVRO_CURRENT_ERROR, AVRO_ERROR_SIZE, "%s", temp_buffer);
 	//fprintf(stderr, "--- %s\n", AVRO_CURRENT_ERROR);
 }
 
@@ -127,10 +129,12 @@ avro_prefix_error(const char *fmt, ...)
 	 * First render the prefix into OTHER_ERROR.
 	 */
 
+	char temp_buffer[AVRO_ERROR_SIZE];
 	va_list  args;
 	va_start(args, fmt);
-	int  bytes_written = vsnprintf(ERROR_DATA->AVRO_OTHER_ERROR, AVRO_ERROR_SIZE, fmt, args);
+	int  bytes_written = vsnprintf(temp_buffer, AVRO_ERROR_SIZE, fmt, args);
 	va_end(args);
+	snprintf(ERROR_DATA->AVRO_OTHER_ERROR, AVRO_ERROR_SIZE, "%s", temp_buffer);
 
 	/*
 	 * Then concatenate the existing error onto the end.
