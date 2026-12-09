@@ -219,7 +219,7 @@ avro_datum_value_get_null(const avro_value_iface_t *iface,
 
 static int
 avro_datum_value_get_string(const avro_value_iface_t *iface,
-			    const void *vself, const char **str, size_t *size)
+		    const void *vself, const char **str, size_t *size)
 {
 	AVRO_UNUSED(iface);
 	const avro_datum_t  self = (const avro_datum_t) vself;
@@ -228,6 +228,9 @@ avro_datum_value_get_string(const avro_value_iface_t *iface,
 	int  rval;
 	char  *value;
 	check(rval, avro_string_get(self, &value));
+	if (value == NULL) {
+		return EINVAL;
+	}
 	if (str != NULL) {
 		*str = (const char *) value;
 	}
@@ -249,6 +252,9 @@ avro_datum_value_grab_string(const avro_value_iface_t *iface,
 	char  *str;
 	size_t  sz;
 	check(rval, avro_string_get(self, &str));
+	if (str == NULL) {
+		return EINVAL;
+	}
 	sz = strlen(str);
 
 	/* nothing clever, just make a copy */
