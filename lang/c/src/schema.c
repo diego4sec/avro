@@ -775,9 +775,18 @@ qualify_name(const char *name, const char *namespace)
 {
 	char *full_name;
 	if (namespace != NULL && strchr(name, '.') == NULL) {
-		full_name = avro_str_alloc(strlen(name) + strlen(namespace) + 2);
+		size_t name_len = strnlen(name, MAX_SCHEMA_NAME_LEN);
+		size_t namespace_len = strnlen(namespace, MAX_SCHEMA_NAME_LEN);
+		if (name_len == MAX_SCHEMA_NAME_LEN || namespace_len == MAX_SCHEMA_NAME_LEN) {
+			return NULL;
+		}
+		full_name = avro_str_alloc(name_len + namespace_len + 2);
 		sprintf(full_name, "%s.%s", namespace, name);
 	} else {
+		size_t name_len = strnlen(name, MAX_SCHEMA_NAME_LEN);
+		if (name_len == MAX_SCHEMA_NAME_LEN) {
+			return NULL;
+		}
 		full_name = avro_strdup(name);
 	}
 	return full_name;
