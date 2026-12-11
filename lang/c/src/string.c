@@ -30,11 +30,14 @@
 
 #if AVRO_STRING_DEBUG
 #include <stdio.h>
-#define DEBUG(...) \
-	do { \
-		fprintf(stderr, __VA_ARGS__); \
-		fprintf(stderr, "\n"); \
-	} while (0)
+static inline void DEBUG(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
+static inline void DEBUG(const char *fmt, ...) {
+	va_list args;
+	va_start(args, fmt);
+	vfprintf(stderr, fmt, args);
+	va_end(args);
+	fprintf(stderr, "\n");
+}
 #else
 #define DEBUG(...)  /* don't print messages */
 #endif
@@ -62,7 +65,6 @@ avro_wrapped_resizable_free(avro_wrapped_buffer_t *self)
 	struct avro_wrapped_resizable  *resizable = (struct avro_wrapped_resizable *) self->user_data;
 	avro_free(resizable, avro_wrapped_resizable_size(resizable->buf_size));
 }
-
 static int
 avro_wrapped_resizable_resize(avro_wrapped_buffer_t *self, size_t desired)
 {
