@@ -36,14 +36,6 @@ class AvroNamedSchemata
     ) {
     }
 
-    public function listSchemas(): void
-    {
-        var_export($this->schemata);
-        foreach ($this->schemata as $sch) {
-            echo 'Schema '.$sch->__toString()."\n";
-        }
-    }
-
     public function schemaByName(AvroName $name): ?AvroSchema
     {
         return $this->schema($name->fullname());
