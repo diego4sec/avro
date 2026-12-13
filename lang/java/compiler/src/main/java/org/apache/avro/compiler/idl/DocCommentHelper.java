@@ -104,12 +104,12 @@ public class DocCommentHelper {
   static String stripIndents(String doc) {
     Matcher starMatcher = STAR_INDENT.matcher(doc);
     if (starMatcher.matches()) {
-      return doc.replaceAll("(?U)(?:^|(\\R)\\h*)\\Q" + starMatcher.group("stars") + "\\E\\h?", "$1");
+      return doc.replaceAll("(?U)(?:^|(\\R)\\h*)\\Q" + Pattern.quote(starMatcher.group("stars")) + "\\E\\h?", "$1");
     }
 
     Matcher whitespaceMatcher = WS_INDENT.matcher(doc);
     if (whitespaceMatcher.matches()) {
-      return doc.replaceAll("(?U)(\\R)" + whitespaceMatcher.group("indent"), "$1");
+      return doc.replaceAll("(?U)(\\R)" + Pattern.quote(whitespaceMatcher.group("indent")), "$1");
     }
 
     return doc;
