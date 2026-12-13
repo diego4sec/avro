@@ -105,7 +105,7 @@ class Protocol:
         self._namespace = type_names.default_namespace = namespace
         self._types = _parse_types(types, type_names, self._validate_names) if types else None
         self._messages = _parse_messages(messages, type_names, self._validate_names) if messages else None
-        self._md5 = hashlib.md5(str(self).encode()).digest()
+        self._sha256 = hashlib.sha256(str(self).encode()).digest()
 
     @property
     def name(self) -> str:
@@ -132,8 +132,8 @@ class Protocol:
         return self._messages
 
     @property
-    def md5(self) -> bytes:
-        return self._md5
+    def sha256(self) -> bytes:
+        return self._sha256
 
     def to_json(self) -> Mapping[str, Union[str, Sequence[object], Mapping[str, "MessageObject"]]]:
         names = avro.name.Names(default_namespace=self.namespace, validate_names=self._validate_names)
